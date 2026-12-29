@@ -1,0 +1,15 @@
+# Private: real voices and transcripts
+recordings/
+.env
+.env.*
+# Large or machine-specific: setup.ps1 fetches these
+.venv/
+models/
+runtime/
+*.gguf
+# Working files
+logs/
+*.log
+__pycache__/
+*.pyc
+.pytest_cache/

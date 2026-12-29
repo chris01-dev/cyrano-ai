@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Speaker and Subconscious</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/web/style.css">
+</head>
+<body>
+<div class="app" id="app">
+  <div class="grid">
+    <header class="bar">
+      <h1>Speaker and Subconscious</h1>
+      <button id="go" class="primary">Start session</button>
+      <span id="clock" class="clock" hidden>0:00</span>
+      <p id="note" class="note" role="status"></p>
+      <label class="pick"><span>Personality</span> <select id="preset"></select></label>
+      <button id="edit" class="plain" hidden>Edit</button>
+      <button class="plain" popovertarget="settings">Settings</button>
+    </header>
+
+    <section class="panel talk" aria-labelledby="h-talk">
+      <div class="head"><h2 id="h-talk">Speaker</h2><p>talks with you</p><span id="state" class="state" data-state="OFF">Off</span></div>
+      <canvas id="wave" aria-hidden="true"></canvas>
+      <div class="line"><p id="who" class="who"></p><p id="caption" class="caption" aria-live="polite"><span class="hint">Press Start session and say hello.</span></p></div>
+    </section>
+
+    <section class="panel sub" id="sub" aria-labelledby="h-sub">
+      <div class="head"><h2 id="h-sub">Subconscious</h2><p id="character"></p><span id="latency" class="latency"></span></div>
+      <p id="whisper" class="whisper" aria-live="polite"></p>
+      <div class="fate"><span id="fate">No whisper yet</span><button id="inject" disabled>Inject thought <kbd>Space</kbd></button></div>
+    </section>
+
+    <section class="panel trust" aria-labelledby="h-trust">
+      <div class="figure"><h2 id="h-trust">Speaker's trust in you</h2><p><b id="percent">100%</b> <span id="mood">Trusting</span></p><p class="why">Rated after every reply</p></div>
+      <canvas id="chart" role="img" aria-label="Trust over the session, rated from how suspicious each of Speaker's replies sounds."></canvas>
+    </section>
+  </div>
+</div>
+
+<div id="settings" popover class="sheet">
+  <h2>Settings</h2>
+  <fieldset><legend>Screen</legend>
+    <label><input type="radio" name="layout" value="auto" checked> Fit my screen</label>
+    <label><input type="radio" name="layout" value="wide"> Horizontal 16:9</label>
+    <label><input type="radio" name="layout" value="tall"> Vertical 9:16</label>
+  </fieldset>
+  <label class="check"><input type="checkbox" id="phones"> <span>I'm wearing headphones<small>Records your voice without echo cancelling, which sounds cleaner.</small></span></label>
+  <button id="clean" class="primary">Full screen without controls <kbd>F</kbd></button>
+</div>
+
+<dialog id="custom" class="sheet" aria-labelledby="h-custom">
+  <form method="dialog" id="customForm">
+    <h2 id="h-custom">Custom personality</h2>
+    <label class="field">Name <input id="cName" maxlength="40" required placeholder="Royal advisor"></label>
+    <label class="field">Who is whispering, and what do they want? <textarea id="cPrompt" rows="5" maxlength="1000" required></textarea></label>
+    <label class="check"><input type="checkbox" id="cHostile" checked> <span>Turn Speaker against me<small>The Subconscious treats you as a liar. Untick for a harmless personality.</small></span></label>
+    <div class="actions"><button type="button" id="cDelete" class="plain">Delete</button><button type="button" id="cCancel" class="plain">Cancel</button><button class="primary">Save</button></div>
+  </form>
+</dialog>
+<script src="/web/app.js"></script>
+</body>
+</html>

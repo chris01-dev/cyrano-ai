@@ -1,0 +1,18 @@
+# Install with setup.ps1. torch must be a CUDA 12 build: it shares cuBLAS/cuDNN with faster-whisper. cu128 is the first to support the RTX 5090.
+--extra-index-url https://download.pytorch.org/whl/cu128
+torch==2.11.0+cu128
+faster-whisper==1.2.1
+ctranslate2==4.9.5
+silero-vad==6.3
+kokoro==0.9.4
+misaki[en]==0.9.4
+en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
+fastapi==0.170.2
+uvicorn==0.58.0
+websockets
+httpx
+numpy
+scipy
+psutil
+pytest
+pytest-asyncio
